@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mud Dig - download</title>
+<meta name="description" content="Mud Dig: a first-person mud digging game for Windows, alone or with up to three friends. Free download.">
+<link rel="icon" href="icon.png">
+<meta property="og:title" content="Mud Dig">
+<meta property="og:description" content="Dig mud, sell it, build your way down. Free for Windows, up to 4 players.">
+<style>
+  :root { --back:#161a21; --card:#1f242d; --text:#f5f7fa; --muted:#a0a6b0; --gold:#ffc44a; --on-gold:#211a0a; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--back); color:var(--text); font:16px/1.55 "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 40px 20px 60px; }
+  h1 { font-size: 3rem; margin: 0; line-height: 1.1; }
+  h2 { font-size: 1.15rem; margin: 0 0 8px; }
+  p { margin: 8px 0; }
+  .muted { color: var(--muted); }
+  a { color: var(--gold); }
+  img { display:block; width:100%; height:auto; border-radius: 12px; }
+  .button { display:inline-block; background:var(--gold); color:var(--on-gold); font-weight:700; font-size:1.2rem;
+    padding:14px 30px; border-radius:10px; text-decoration:none; margin: 18px 0 6px; }
+  .button:hover, .button:focus-visible { filter: brightness(1.08); }
+  .hero { margin: 24px 0; }
+  .shots { display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 28px; }
+  .cards { display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  section { background:var(--card); border-radius:12px; padding:18px 20px; }
+  ol, ul { margin: 8px 0; padding-left: 20px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Mud Dig</h1>
+  <p class="muted">Dig mud, fill your bag, sell it, and build your way down. Alone or with up to three friends.</p>
+  <a class="button" href="https://github.com/ozq9/mud-dig/releases/latest/download/MudDigLauncher.exe">Download for Windows</a>
+  <p class="muted"><span id="version">Free.</span> The launcher downloads the game and keeps it up to date.</p>
+
+  <div class="hero"><img src="shots/field.jpg" width="1600" height="900" alt="The mud field with the selling stand and cabin, mountains behind"></div>
+  <div class="shots">
+    <img src="shots/stand.jpg" width="800" height="450" loading="lazy" alt="Selling a full bag of mud at the stand">
+    <img src="shots/paving.jpg" width="800" height="450" loading="lazy" alt="Driving the paver, laying the road towards the mountains">
+  </div>
+
+  <div class="cards">
+    <section>
+      <h2>How to install</h2>
+      <ol>
+        <li>Download <b>MudDigLauncher.exe</b> and open it.</li>
+        <li>Windows may say <i>"Windows protected your PC"</i>, because the game is not signed. Click <b>More info</b>, then <b>Run anyway</b>.</li>
+        <li>Click <b>Install</b>, then <b>Play</b>. Next time, use the Mud Dig shortcut.</li>
+      </ol>
+    </section>
+    <section>
+      <h2>Updates and saves</h2>
+      <p>The launcher looks for a new version each time you open it. Your saved game is kept apart from the game,
+      so updating does not touch it, and a copy is made before every update.</p>
+    </section>
+    <section>
+      <h2>Playing together</h2>
+      <p>Press Esc and open <b>Play together</b>. One player hosts, the others type the host's address.</p>
+      <p>On the same home network that is enough. Over the internet the host must forward <b>UDP port 24650</b>,
+      or everyone can join one free virtual network such as <a href="https://tailscale.com">Tailscale</a>.
+      Everyone needs the same version.</p>
+    </section>
+    <section>
+      <h2>What you need</h2>
+      <ul>
+        <li>Windows 10 or 11, 64-bit</li>
+        <li>A graphics card with up-to-date drivers (Vulkan or Direct3D 12)</li>
+        <li>Mouse and keyboard</li>
+      </ul>
+      <p class="muted">No launcher? <a href="https://github.com/ozq9/mud-dig/releases/latest/download/MudDig-windows.zip">Download the game as a zip</a>,
+      unpack it and run MudDig.exe.</p>
+    </section>
+  </div>
+</main>
+<script>
+  fetch("version.json", { cache: "no-store" })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (v) {
+      if (v) document.getElementById("version").textContent =
+        "Version " + v.version + ", " + v.date + ", about " + v.mb + " MB. Free.";
+    })
+    .catch(function () {});
+</script>
+</body>
+</html>
